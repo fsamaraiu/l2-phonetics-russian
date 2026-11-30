@@ -33,7 +33,7 @@ const $ = (id) => document.getElementById(id);
 const setup = $("setup-screen");
 const runner = $("runner-screen");
 const complete = $("complete-screen");
-const audioRevision = "native-wav-second-pass-shuffle-20261130-v2";
+const audioRevision = "native-wav-second-pass-shuffle-20261130-v3";
 const instructions = {
   orthography: "Say the item aloud once at a natural pace, then select Next.",
   audio: "Press Play. After the recording finishes, repeat the item aloud once at a natural pace, then select Next."
