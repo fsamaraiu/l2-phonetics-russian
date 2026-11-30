@@ -1,63 +1,54 @@
 const stimuli = [
-  { id: "S01", russian: "Гриб", audio: "гриб.m4a" },
-  { id: "S02", russian: "Грипп", audio: "грип.m4a" },
-  { id: "S03", russian: "Род", audio: "род.m4a" },
-  { id: "S04", russian: "Рот", audio: "рот.m4a" },
-  { id: "S05", russian: "Игра", audio: "игра.m4a" },
-  { id: "S06", russian: "В игре", audio: "в_игре.m4a" },
-  { id: "S07", russian: "Игорь", audio: "игорь.m4a" },
-  { id: "S08", russian: "Об Игоре", audio: "об_игоре.m4a" },
-  { id: "S09", russian: "Индия", audio: "индия.m4a" },
-  { id: "S10", russian: "В Индии", audio: "в_иднии.m4a" },
-  { id: "S11", russian: "Импорт", audio: "импорт.m4a" },
-  { id: "S12", russian: "Об импорте", audio: "об_импорте.m4a" },
-  { id: "S13", russian: "Враг", audio: "враг.m4a" },
-  { id: "S14", russian: "Глаз", audio: "глаз.m4a" },
-  { id: "S15", russian: "Институт", audio: "институт.m4a" },
-  { id: "S16", russian: "В институте", audio: "в_институт.m4a" },
-  { id: "S17", russian: "К Ире", audio: "к_ире.m4a" },
-  { id: "S18", russian: "Кире", audio: "кире.m4a" },
-  { id: "S19", russian: "Маршрут", audio: "маршрут.m4a" },
-  { id: "S20", russian: "Мороз", audio: "мороз.m4a" },
-  { id: "S21", russian: "На повторе", audio: "на_повторе.m4a" },
-  { id: "S22", russian: "Ржавчина", audio: "ржавчина.m4a" },
-  { id: "S23", russian: "Встречаемый", audio: "встречаемый.m4a" },
-  { id: "S24", russian: "Защищающийся", audio: "защищающийся.m4a" },
-  { id: "S25", russian: "Лез", audio: "лез.m4a" },
-  { id: "S26", russian: "Лес", audio: "лес.m4a" },
-  { id: "S27", russian: "Луг", audio: "луг.m4a" },
-  { id: "S28", russian: "Лук", audio: "лук.m4a" }
+  { id: "S01", russian: "Нарастание", audio: "s01.wav" },
+  { id: "S02", russian: "Гриб", audio: "s02.wav" },
+  { id: "S03", russian: "Индия", audio: "s03.wav" },
+  { id: "S04", russian: "Глаз", audio: "s04.wav" },
+  { id: "S05", russian: "Враг", audio: "s05.wav" },
+  { id: "S06", russian: "Рот", audio: "s06.wav" },
+  { id: "S07", russian: "Лес", audio: "s07.wav" },
+  { id: "S08", russian: "Повторяемый", audio: "s08.wav" },
+  { id: "S09", russian: "В институт", audio: "s09.wav" },
+  { id: "S10", russian: "Код", audio: "s10.wav" },
+  { id: "S11", russian: "Об Игоре", audio: "s11.wav" },
+  { id: "S12", russian: "Суп", audio: "s12.wav" },
+  { id: "S13", russian: "Лук", audio: "s13.wav" },
+  { id: "S14", russian: "Игра", audio: "s14.wav" },
+  { id: "S15", russian: "Род", audio: "s15.wav" },
+  { id: "S16", russian: "Словосочетание", audio: "s16.wav" },
+  { id: "S17", russian: "Луг", audio: "s17.wav" },
+  { id: "S18", russian: "Игорь", audio: "s18.wav" },
+  { id: "S19", russian: "Сок", audio: "s19.wav" },
+  { id: "S20", russian: "Уморительно", audio: "s20.wav" },
+  { id: "S21", russian: "В Индии", audio: "s21.wav" },
+  { id: "S22", russian: "Грипп", audio: "s22.wav" },
+  { id: "S23", russian: "Лез", audio: "s23.wav" },
+  { id: "S24", russian: "В игре", audio: "s24.wav" },
+  { id: "S25", russian: "Институт", audio: "s25.wav" },
+  { id: "S26", russian: "Кот", audio: "s26.wav" },
+  { id: "S27", russian: "Глас", audio: "s27.wav" },
+  { id: "S28", russian: "Хлеб", audio: "s28.wav" }
 ];
 
 const $ = (id) => document.getElementById(id);
 const setup = $("setup-screen");
 const runner = $("runner-screen");
 const complete = $("complete-screen");
-const audioRevision = "native-recordings-20261124-v3";
+const audioRevision = "native-wav-14-item-order-20261130-v1";
 const instructions = {
   orthography: "Say the item aloud once at a natural pace, then select Next.",
   audio: "Press Play. After the recording finishes, repeat the item aloud once at a natural pace, then select Next."
 };
 
-// The same two fixed lists are used throughout the session. The first list
-// receives text before audio; the second receives audio before text. The lists
-// are deliberately balanced for baseline /i/ and hard-consonant /i/ contexts.
 const byId = (id) => stimuli.find((item) => item.id === id);
-const textThenAudio = [
-  "S01", "S04", "S05", "S08", "S09", "S12",
-  "S14", "S15", "S17", "S20", "S21", "S24", "S25", "S28"
+
+// The order within each set is fixed. The page itself only displays stage and item numbers.
+const firstSet = [
+  "S01", "S02", "S03", "S04", "S05", "S06", "S07",
+  "S08", "S09", "S10", "S11", "S12", "S13", "S14"
 ].map(byId);
-const textThenAudioSecondPresentation = [
-  "S20", "S15", "S25", "S01", "S24", "S17", "S12",
-  "S28", "S21", "S05", "S14", "S09", "S04", "S08"
-].map(byId);
-const audioThenText = [
-  "S02", "S03", "S06", "S07", "S10", "S11",
-  "S13", "S16", "S18", "S19", "S22", "S23", "S26", "S27"
-].map(byId);
-const audioThenTextSecondPresentation = [
-  "S16", "S26", "S02", "S13", "S27", "S07", "S23",
-  "S10", "S03", "S18", "S06", "S22", "S11", "S19"
+const secondSet = [
+  "S15", "S16", "S17", "S18", "S19", "S20", "S21",
+  "S22", "S23", "S24", "S25", "S26", "S27", "S28"
 ].map(byId);
 
 let blocks = [];
@@ -68,10 +59,10 @@ let audioFinished = false;
 
 function start() {
   blocks = [
-    { part: 1, sequence: "text-then-audio", type: "orthography", items: [...textThenAudio] },
-    { part: 2, sequence: "text-then-audio", type: "audio", items: [...textThenAudioSecondPresentation] },
-    { part: 3, sequence: "audio-then-text", type: "audio", items: [...audioThenText] },
-    { part: 4, sequence: "audio-then-text", type: "orthography", items: [...audioThenTextSecondPresentation] }
+    { part: 1, type: "orthography", items: [...firstSet] },
+    { part: 2, type: "audio", items: [...firstSet] },
+    { part: 3, type: "audio", items: [...secondSet] },
+    { part: 4, type: "orthography", items: [...secondSet] }
   ];
   currentBlock = 0;
   currentTrial = 0;
