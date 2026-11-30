@@ -1,39 +1,39 @@
 const stimuli = [
-  { id: "S01", russian: "Нарастание", audio: "s01.wav" },
-  { id: "S02", russian: "Гриб", audio: "s02.wav" },
-  { id: "S03", russian: "Индия", audio: "s03.wav" },
-  { id: "S04", russian: "Глаз", audio: "s04.wav" },
-  { id: "S05", russian: "Враг", audio: "s05.wav" },
-  { id: "S06", russian: "Рот", audio: "s06.wav" },
-  { id: "S07", russian: "Лес", audio: "s07.wav" },
-  { id: "S08", russian: "Повторяемый", audio: "s08.wav" },
-  { id: "S09", russian: "В институт", audio: "s09.wav" },
-  { id: "S10", russian: "Код", audio: "s10.wav" },
-  { id: "S11", russian: "Об Игоре", audio: "s11.wav" },
-  { id: "S12", russian: "Суп", audio: "s12.wav" },
-  { id: "S13", russian: "Лук", audio: "s13.wav" },
-  { id: "S14", russian: "Игра", audio: "s14.wav" },
-  { id: "S15", russian: "Род", audio: "s15.wav" },
-  { id: "S16", russian: "Словосочетание", audio: "s16.wav" },
-  { id: "S17", russian: "Луг", audio: "s17.wav" },
-  { id: "S18", russian: "Игорь", audio: "s18.wav" },
-  { id: "S19", russian: "Сок", audio: "s19.wav" },
-  { id: "S20", russian: "Уморительно", audio: "s20.wav" },
-  { id: "S21", russian: "В Индии", audio: "s21.wav" },
-  { id: "S22", russian: "Грипп", audio: "s22.wav" },
-  { id: "S23", russian: "Лез", audio: "s23.wav" },
-  { id: "S24", russian: "В игре", audio: "s24.wav" },
-  { id: "S25", russian: "Институт", audio: "s25.wav" },
-  { id: "S26", russian: "Кот", audio: "s26.wav" },
-  { id: "S27", russian: "Глас", audio: "s27.wav" },
-  { id: "S28", russian: "Хлеб", audio: "s28.wav" }
+  { id: "S01", russian: "Нарастание", audio: "нарастание_2.wav" },
+  { id: "S02", russian: "Гриб", audio: "гриб_2.wav" },
+  { id: "S03", russian: "Индия", audio: "индия_1.wav" },
+  { id: "S04", russian: "Глаз", audio: "глаз_1.wav" },
+  { id: "S05", russian: "Враг", audio: "враг_2.wav" },
+  { id: "S06", russian: "Рот", audio: "рот_1.wav" },
+  { id: "S07", russian: "Лес", audio: "лес_1.wav" },
+  { id: "S08", russian: "Повторяемый", audio: "повторяемый_1.wav" },
+  { id: "S09", russian: "В институт", audio: "в_институт_1.wav" },
+  { id: "S10", russian: "Код", audio: "код_2.wav" },
+  { id: "S11", russian: "Об Игоре", audio: "об_игоре_2.wav" },
+  { id: "S12", russian: "Суп", audio: "суп_2.wav" },
+  { id: "S13", russian: "Лук", audio: "лук_2.wav" },
+  { id: "S14", russian: "Игра", audio: "игра_1.wav" },
+  { id: "S15", russian: "Род", audio: "род_1.wav" },
+  { id: "S16", russian: "Словосочетание", audio: "словосочетание_2.wav" },
+  { id: "S17", russian: "Луг", audio: "луг_2.wav" },
+  { id: "S18", russian: "Игорь", audio: "игорь_1.wav" },
+  { id: "S19", russian: "Сок", audio: "сок_2.wav" },
+  { id: "S20", russian: "Уморительно", audio: "уморительно_2.wav" },
+  { id: "S21", russian: "В Индии", audio: "в_индии_1.wav" },
+  { id: "S22", russian: "Грипп", audio: "грипп_2.wav" },
+  { id: "S23", russian: "Лез", audio: "лез_1.wav" },
+  { id: "S24", russian: "В игре", audio: "в_игре_1.wav" },
+  { id: "S25", russian: "Институт", audio: "институт_1.wav" },
+  { id: "S26", russian: "Кот", audio: "кот_2.wav" },
+  { id: "S27", russian: "Глас", audio: "глас_1.wav" },
+  { id: "S28", russian: "Хлеб", audio: "хлеб_2.wav" }
 ];
 
 const $ = (id) => document.getElementById(id);
 const setup = $("setup-screen");
 const runner = $("runner-screen");
 const complete = $("complete-screen");
-const audioRevision = "native-wav-second-pass-shuffle-20261130-v3";
+const audioRevision = "native-filenames-second-pass-shuffle-20261130-v4";
 const instructions = {
   orthography: "Say the item aloud once at a natural pace, then select Next.",
   audio: "Press Play. After the recording finishes, repeat the item aloud once at a natural pace, then select Next."
