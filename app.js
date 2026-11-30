@@ -33,7 +33,7 @@ const $ = (id) => document.getElementById(id);
 const setup = $("setup-screen");
 const runner = $("runner-screen");
 const complete = $("complete-screen");
-const audioRevision = "native-wav-14-item-order-20261130-v1";
+const audioRevision = "native-wav-second-pass-shuffle-20261130-v2";
 const instructions = {
   orthography: "Say the item aloud once at a natural pace, then select Next.",
   audio: "Press Play. After the recording finishes, repeat the item aloud once at a natural pace, then select Next."
@@ -41,14 +41,23 @@ const instructions = {
 
 const byId = (id) => stimuli.find((item) => item.id === id);
 
-// The order within each set is fixed. The page itself only displays stage and item numbers.
+// First presentations use the requested list order. Second presentations are fixed,
+// reproducible shuffles, and neither order label is displayed on the page.
 const firstSet = [
   "S01", "S02", "S03", "S04", "S05", "S06", "S07",
   "S08", "S09", "S10", "S11", "S12", "S13", "S14"
 ].map(byId);
+const firstSetSecondPresentation = [
+  "S12", "S03", "S10", "S06", "S14", "S01", "S08",
+  "S13", "S05", "S11", "S07", "S02", "S09", "S04"
+].map(byId);
 const secondSet = [
   "S15", "S16", "S17", "S18", "S19", "S20", "S21",
   "S22", "S23", "S24", "S25", "S26", "S27", "S28"
+].map(byId);
+const secondSetSecondPresentation = [
+  "S24", "S17", "S26", "S21", "S28", "S16", "S23",
+  "S19", "S25", "S15", "S22", "S18", "S20", "S27"
 ].map(byId);
 
 let blocks = [];
@@ -60,9 +69,9 @@ let audioFinished = false;
 function start() {
   blocks = [
     { part: 1, type: "orthography", items: [...firstSet] },
-    { part: 2, type: "audio", items: [...firstSet] },
+    { part: 2, type: "audio", items: [...firstSetSecondPresentation] },
     { part: 3, type: "audio", items: [...secondSet] },
-    { part: 4, type: "orthography", items: [...secondSet] }
+    { part: 4, type: "orthography", items: [...secondSetSecondPresentation] }
   ];
   currentBlock = 0;
   currentTrial = 0;
